@@ -1,6 +1,6 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.7 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.8 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
 
@@ -76,8 +76,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.7
-bash install.sh --tag v0.1.0-rc.7
+bash install.sh --check --tag v0.1.0-rc.8
+bash install.sh --tag v0.1.0-rc.8
 ```
 
 Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
