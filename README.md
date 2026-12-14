@@ -1,8 +1,10 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.1 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.2 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
+
+Der zentrale Skin von SmartHub gilt auch für WärmeRadar. Über den Hell-/Dunkel-Schalter in SmartHub wechseln Dashboard, Diagramm und Einstellungen gemeinsam.
 
 ## Einrichtung
 
@@ -23,7 +25,7 @@ Ein externer Fühler ersetzt den jeweiligen Messwert in der Anzeige. Die Wärmem
 ## Bewertung verstehen
 
 - Der momentane **COP** ist das Verhältnis der aktuell gemessenen Leistungen während des Betriebs. Der angezeigte Wert hängt von der Zählerabgrenzung ab. Fehlt die Wärmeleistung, bleibt er offen. Beim Abtauen kann die Wärmeleistung negativ werden.
-- Die **Arbeitszahl** nutzt zeitgleiche Differenzen der beiden Energiezähler. Sie wird für die vergangenen 24 Stunden, 7 oder 30 Tage angezeigt. Eine Einordnung erfolgt erst bei 80 % Zeitabdeckung, mindestens 2 kWh Strom und drei positiven Wärmezählerschritten. Unter 80 % des eingestellten Ziels gilt die Ausbeute als niedrig. Die Hinweise sind Orientierungshilfen. Warmwasserbereitung und Heizbetrieb gehen gemeinsam ein.
+- Die **Arbeitszahl** nutzt die Zählerdifferenzen zwischen zwei tatsächlichen Wärmeablesungen mit höchstens acht Stunden Abstand. Die Strommessung darf jeweils maximal 90 Sekunden abweichen. Ältere Wärmeleistungen bleiben für den COP ausgeblendet. Sie wird für die vergangenen 24 Stunden, 7 oder 30 Tage angezeigt. Eine Einordnung erfolgt erst bei 70 % Zeitabdeckung, mindestens 2 kWh Strom und drei positiven Wärmezählerschritten. Unter 80 % des eingestellten Ziels gilt die Ausbeute als niedrig. Die Hinweise sind Orientierungshilfen. Warmwasserbereitung und Heizbetrieb gehen gemeinsam ein.
 - Die **JAZ** bezieht sich auf die letzten 365 Tage. Sie erfordert gültige Zählerstände an beiden Grenzen. Ausfälle bis 24 Stunden können die kumulativen Zähler überbrücken. Erkannte Rücksetzungen, Gerätewechsel und längere Ausfälle verhindern eine Bewertung.
 - **Takten** bedeutet häufiges Ein- und Ausschalten des Verdichters. Die App bevorzugt ein direktes Verdichtersignal. Andernfalls schätzt sie den Zustand anhand von zwei aufeinanderfolgenden Leistungsmessungen. Kurze Ereignisse können bei einem Minutenintervall fehlen. Bei mindestens 80 % Beobachtungszeit gibt es einen Hinweis oberhalb von drei Starts pro Stunde oder ab 50 % kurzen Läufen bei mindestens vier vollständigen Takten. Die Dauer eines Kurzlaufes ist einstellbar.
 - Die Kosten sind eine Schätzung mit dem gewählten Strompreis. Sie berücksichtigen keine Tarifwechsel oder PV-Anteile.
@@ -35,8 +37,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.1
-bash install.sh --tag v0.1.0-rc.1
+bash install.sh --check --tag v0.1.0-rc.2
+bash install.sh --tag v0.1.0-rc.2
 ```
 
 Die Messwerte bleiben für bis zu 400 Tage lokal unter `/var/lib/waermeradar`. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
