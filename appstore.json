@@ -1,7 +1,7 @@
 {
   "id": "waermeradar",
   "name": "WärmeRadar",
-  "version": "0.1.0-rc.6",
+  "version": "0.1.0-rc.7",
   "aliases": [
     "Wärmepumpe",
     "Wärmeleser",
@@ -14,7 +14,7 @@
   "description": "Wärmeausbeute, Spreizung und Takten mit verständlichen Hinweisen. USB-Jahresarchiv mit CSV-Export, evcc-Tarif, Heizstab und Abtauung. Sechs Profile für CTC, Panasonic mit HeishaMon, Lambda/Zewotherm, NIBE, Stiebel Eltron und iDM. Strom, Wärme und Betriebsdaten einzeln auswählen. Vorabversion für Testgeräte.",
   "download": {
     "label": "Vorabversion",
-    "url": "https://github.com/ehive-dev/waermeradar-releases/releases/tag/v0.1.0-rc.6"
+    "url": "https://github.com/ehive-dev/waermeradar-releases/releases/tag/v0.1.0-rc.7"
   },
   "links": [
     {

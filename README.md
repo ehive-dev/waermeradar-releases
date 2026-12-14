@@ -1,6 +1,6 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.6 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.7 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
 
@@ -51,6 +51,8 @@ Ein externer Fühler ersetzt den jeweiligen Messwert in der Anzeige. Die gewähl
 
 ## Bewertung verstehen
 
+Die Karte **Wärmeausbeute** zeigt den Anteil der benötigten Messdaten für die gewählten 24 Stunden, 7 oder 30 Tage. Der Balken richtet sich nach dem am wenigsten erfüllten Kriterium. Für 24 Stunden sind 16 Stunden und 48 Minuten gemeinsame Messzeit nötig. Sind Stromverbrauch und Wärmezähleranstiege bereits ausreichend, ergeben 8 Stunden und 24 Minuten gemeinsame Messzeit genau 50 %. Wenn der Wärmezähler nur selten sendet, kann sich der Balken in größeren Schritten bewegen. Bei einer Messlücke, einem Zählersprung oder unplausiblen Werten erklärt die Karte, warum die Bewertung auch bei vollständiger Messmenge pausiert.
+
 - Der momentane **COP** ist das Verhältnis der aktuell gemessenen Leistungen während des Betriebs. Der angezeigte Wert hängt von der Zählerabgrenzung ab. Fehlt die Wärmeleistung, bleibt er offen. Beim Abtauen kann die Wärmeleistung negativ werden.
 - Die **Arbeitszahl** nutzt die Zählerdifferenzen zwischen zwei tatsächlichen Wärmeablesungen mit höchstens acht Stunden Abstand. Die Strommessung darf jeweils maximal 90 Sekunden abweichen. Ältere Wärmeleistungen bleiben für den COP ausgeblendet. Sie wird für die vergangenen 24 Stunden, 7 oder 30 Tage angezeigt. Eine Einordnung erfolgt erst bei 70 % Zeitabdeckung, mindestens 2 kWh Strom und drei positiven Wärmezählerschritten. Unter 80 % des eingestellten Ziels gilt die Ausbeute als niedrig. Die Hinweise sind Orientierungshilfen. Warmwasserbereitung und Heizbetrieb gehen gemeinsam ein.
 - Die **JAZ** bezieht sich auf die letzten 365 Tage. Sie erfordert gültige Zählerstände an beiden Grenzen. Ausfälle bis 24 Stunden können die kumulativen Zähler überbrücken. Erkannte Rücksetzungen, Gerätewechsel und längere Ausfälle verhindern eine Bewertung.
@@ -74,8 +76,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.6
-bash install.sh --tag v0.1.0-rc.6
+bash install.sh --check --tag v0.1.0-rc.7
+bash install.sh --tag v0.1.0-rc.7
 ```
 
 Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.

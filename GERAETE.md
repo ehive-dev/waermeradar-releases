@@ -1,6 +1,6 @@
 # Welche Wärmepumpe liefert welche Werte?
 
-Stand 14. Dezember 2026 · WärmeRadar 0.1.0-rc.6
+Stand 14. Dezember 2026 · WärmeRadar 0.1.0-rc.7
 
 Unter **Einstellungen → Wärmepumpe und Regelung** lassen sich sechs Profile oder eine manuelle Einrichtung auswählen. Ein Profil ist eine Vorauswahl für einen bestimmten Regler und eine bestimmte Schnittstelle. Prüfe während der Inbetriebnahme mit **Werte prüfen**, ob die Werte zum Display passen. Ein in evcc unterstütztes Heizgerät kann steuerbar sein, obwohl es keinen einzigen der benötigten Wärmezählerstände bereitstellt.
 
