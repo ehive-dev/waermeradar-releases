@@ -1,12 +1,19 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.4 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.5 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
 
 Der zentrale Skin von SmartHub gilt auch für WärmeRadar. Über den Hell-/Dunkel-Schalter in SmartHub wechseln Dashboard, Diagramm und Einstellungen gemeinsam.
 
+[Geräteprofile, Register und alle 36 evcc-Templates im Vergleich](GERAETE.md)
+
 ## Einrichtung
+
+Wähle zuerst die Regelung und die Verbindung. CTC EcoLogic ist ein eHive-Profil, HeishaMon eine lokale Erweiterung für Panasonic. Die weiteren Profile basieren auf den Gerätefamilien in der evcc-Dokumentation. Du kannst auch alle Messpunkte manuell zuordnen.
+
+**1 · Strom** und **2 · Wärme** verwenden jeweils eine Hauptquelle. Wähle zum Beispiel den evcc-Zähler für Strom und den Wärmeleser für Wärme. Alternativ kannst du die Werte aus einem passenden Geräteprofil wählen. Die von HeishaMon gelieferten Leistungen werden über die Zeit integriert und als Schätzung markiert. **3 · Temperatur und Status** ergänzt die Betriebsdaten unabhängig von der Wahl der Energiezähler.
+
 
 1. Öffne in SmartHub unter Monitoring **WärmeRadar** und wähle **Einrichten**. Verwende den evcc-Zähler, der ausschließlich die Wärmepumpe erfasst. Prüfe, ob Heizstab und Nebenaggregate im Messumfang liegen. Ein evcc-Ladepunkt braucht dafür einen zugeordneten Energiezähler.
 2. Trage die lokale IPv4-Adresse des Wärmelesers ein. Wähle T1, T2 oder T3 nach der Belegung deines Wärmemengenzählers. Wähle die abgegebene Wärme für denselben Anlagenteil wie beim Stromzähler. Der Leser muss über die lokale HTTP-Schnittstelle erreichbar sein. Seine Uhr muss stimmen.
@@ -36,7 +43,7 @@ Die Temperaturansicht zeigt die Wärmepumpe und bis zu acht Heizkreise. Ordne je
 - **Modbus RTU direkt** nutzt HiveBus und den freien RS485-Anschluss am eHive. Gib Baudrate, Parität, Stopbits und Unit-ID an. Bei einem belegten Anschluss verweigert HiveBus die Abfrage. Auf demselben Bus darf nur ein Master aktiv sein.
 - **Modbus TCP über evcc** und **Modbus RTU über evcc** nutzen den lokalen TCP-Port des eingerichteten evcc-Modbusproxys. Passende Ports werden angeboten, wenn evcc sie meldet. Bei genau einem passenden Port wird dieser vorausgewählt. Prüfe die Zuordnung vor dem Speichern. Der serielle Bus bleibt bei evcc. Für den Proxy ist `readonly: deny` empfohlen. WärmeRadar ändert die evcc-Konfiguration nicht.
 
-Ein externer Fühler ersetzt den jeweiligen Messwert in der Anzeige. Die Wärmemenge kommt weiterhin vom Wärmemengenzähler.
+Ein externer Fühler ersetzt den jeweiligen Messwert in der Anzeige. Die gewählte Wärmequelle bleibt dabei unverändert.
 
 ## Bewertung verstehen
 
@@ -53,8 +60,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.4
-bash install.sh --tag v0.1.0-rc.4
+bash install.sh --check --tag v0.1.0-rc.5
+bash install.sh --tag v0.1.0-rc.5
 ```
 
 Die Messwerte bleiben für bis zu 400 Tage lokal unter `/var/lib/waermeradar`. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.

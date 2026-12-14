@@ -1,11 +1,34 @@
 {
   "id": "waermeradar",
   "name": "WärmeRadar",
-  "version": "0.1.0-rc.4",
-  "aliases": ["Wärmepumpe", "Wärmeleser", "Wärmemengenzähler", "COP", "JAZ", "Taktung"],
+  "version": "0.1.0-rc.5",
+  "aliases": [
+    "Wärmepumpe",
+    "Wärmeleser",
+    "Wärmemengenzähler",
+    "COP",
+    "JAZ",
+    "Taktung"
+  ],
   "summary": "Wie effizient arbeitet deine Wärmepumpe?",
-  "description": "Vergleiche Stromverbrauch und gelieferte Wärme. WärmeRadar zeigt Arbeitszahl, COP, Verdichterstarts und kurze Laufzeiten. Mit Heizstabzähler, evcc-Tarif, Abtauung und Temperaturen für bis zu acht Heizkreise. Modbus TCP und RTU direkt oder über evcc sowie Shelly The Pill. Vorabversion für Testgeräte.",
-  "download": {"label":"Vorabversion", "url":"https://github.com/ehive-dev/waermeradar-releases/releases/tag/v0.1.0-rc.4"},
-  "links": [{"label":"Einrichtung", "url":"https://github.com/ehive-dev/waermeradar-releases#einrichtung"}],
-  "uninstall": {"kind":"apt", "pkg":"waermeradar", "label":"Deinstallieren"}
+  "description": "Wärmepumpenanalyse mit evcc-Tarif, Heizstab, Takten und Abtauung. Sechs Profile für CTC, Panasonic mit HeishaMon, Lambda/Zewotherm, NIBE, Stiebel Eltron und iDM. Strom, Wärme und Betriebsdaten einzeln auswählen. Vorabversion für Testgeräte.",
+  "download": {
+    "label": "Vorabversion",
+    "url": "https://github.com/ehive-dev/waermeradar-releases/releases/tag/v0.1.0-rc.5"
+  },
+  "links": [
+    {
+      "label": "Einrichtung",
+      "url": "https://github.com/ehive-dev/waermeradar-releases#einrichtung"
+    },
+    {
+      "label": "Geräte und Parameter",
+      "url": "https://github.com/ehive-dev/waermeradar-releases/blob/main/GERAETE.md"
+    }
+  ],
+  "uninstall": {
+    "kind": "apt",
+    "pkg": "waermeradar",
+    "label": "Deinstallieren"
+  }
 }
