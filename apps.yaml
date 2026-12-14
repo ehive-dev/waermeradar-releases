@@ -1,0 +1,11 @@
+- id: waermeradar
+  name: WärmeRadar
+  rubric: Monitoring
+  vendor: ehive-dev
+  url: http://127.0.0.1:3037
+  service: waermeradar.service
+  updater: { kind: "gh", org: "ehive-dev", repo: "waermeradar-releases", pkg: "waermeradar" }
+  teaser: Wie effizient arbeitet deine Wärmepumpe?
+  summary: Vergleicht evcc-Strom und gemessene Wärme, zeigt COP und Jahresarbeitszahl und erkennt kurze Verdichterläufe.
+  tags: ["Wärmepumpe", "evcc", "Wärmeleser", "Modbus", "Shelly"]
+  uninstall: { kind: "apt", pkg: "waermeradar" }
