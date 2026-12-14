@@ -1,6 +1,6 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.5 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.6 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
 
@@ -32,6 +32,10 @@ Ein Wechsel der Stromzähler oder ihrer Zuordnung beginnt eine eigene Messreihe.
 
 ## Messwerte zur Optimierung
 
+Unter **Zusätzliche Sensoren → Messwert** erklärt die App jeden Eintrag, sobald du die Maus darüber bewegst oder mit den Pfeiltasten durch die Auswahl gehst. Erst ein Klick oder die Eingabetaste übernimmt die Auswahl. Mit Escape schließt du die Liste. Auf dem Handy steht die Erklärung direkt unter dem Eintrag. Bei Geräteprofilen findest du dieselbe Hilfe über das kleine **i**.
+
+**Durchfluss Wärmepumpe** zeigt die Wassermenge in l/min und l/h. Prüfe, ob der Wärmemengenzähler im Wärmepumpenkreis sitzt. Ein Zähler hinter einem Pufferspeicher kann einen anderen Durchfluss messen. WärmeRadar liest den Wert automatisch aus dem Wärmeleser One, sofern er verfügbar ist. Ein aktivierter Durchfluss aus dem Geräteprofil oder einem eigenen Modbus-Sensor ersetzt ihn. Bei älteren Ablesungen stehen der Zeitpunkt und „zuletzt“ am Wert. Ein fehlender Messwert bleibt offen.
+
 Die Temperaturansicht zeigt die Wärmepumpe und bis zu acht Heizkreise. Ordne jedem Heizkreis unter **Zusätzliche Sensoren** seine Vor- und Rücklauffühler zu. Die Spreizung ist Vorlauf minus Rücklauf in Kelvin. Ältere Wärmeleser-Temperaturen werden mit ihrer Ablesezeit angezeigt. Für außen verwendet WärmeRadar zuerst den zugeordneten Fühler, sonst die Außentemperatur aus evcc. Für innen wählst du den Fühler im Referenzraum.
 
 **Abtauen** benötigt ein Zustandssignal der Wärmepumpe, zum Beispiel ein Modbus-Register. Verwende den aktiven Rohwert aus der Herstellerdokumentation. Gezählt werden beobachtete Wechsel von inaktiv zu aktiv. Laufende Abtauungen am Anfang des Zeitfensters erzeugen keinen erfundenen Start. Fehlende Messzeiten zählen nicht als Stillstand.
@@ -50,8 +54,18 @@ Ein externer Fühler ersetzt den jeweiligen Messwert in der Anzeige. Die gewähl
 - Der momentane **COP** ist das Verhältnis der aktuell gemessenen Leistungen während des Betriebs. Der angezeigte Wert hängt von der Zählerabgrenzung ab. Fehlt die Wärmeleistung, bleibt er offen. Beim Abtauen kann die Wärmeleistung negativ werden.
 - Die **Arbeitszahl** nutzt die Zählerdifferenzen zwischen zwei tatsächlichen Wärmeablesungen mit höchstens acht Stunden Abstand. Die Strommessung darf jeweils maximal 90 Sekunden abweichen. Ältere Wärmeleistungen bleiben für den COP ausgeblendet. Sie wird für die vergangenen 24 Stunden, 7 oder 30 Tage angezeigt. Eine Einordnung erfolgt erst bei 70 % Zeitabdeckung, mindestens 2 kWh Strom und drei positiven Wärmezählerschritten. Unter 80 % des eingestellten Ziels gilt die Ausbeute als niedrig. Die Hinweise sind Orientierungshilfen. Warmwasserbereitung und Heizbetrieb gehen gemeinsam ein.
 - Die **JAZ** bezieht sich auf die letzten 365 Tage. Sie erfordert gültige Zählerstände an beiden Grenzen. Ausfälle bis 24 Stunden können die kumulativen Zähler überbrücken. Erkannte Rücksetzungen, Gerätewechsel und längere Ausfälle verhindern eine Bewertung.
-- **Takten** bedeutet häufiges Ein- und Ausschalten des Verdichters. Die App bevorzugt ein direktes Verdichtersignal. Andernfalls schätzt sie den Zustand anhand von zwei aufeinanderfolgenden Leistungsmessungen. Kurze Ereignisse können bei einem Minutenintervall fehlen. Bei mindestens 80 % Beobachtungszeit gibt es einen Hinweis oberhalb von drei Starts pro Stunde oder ab 50 % kurzen Läufen bei mindestens vier vollständigen Takten. Die Dauer eines Kurzlaufes ist einstellbar.
+- **Takten** bedeutet häufiges Ein- und Ausschalten des Verdichters. Die App bevorzugt ein direktes Verdichtersignal. Andernfalls schätzt sie den Zustand anhand von zwei aufeinanderfolgenden Leistungsmessungen. Kurze Ereignisse können bei einem Minutenintervall fehlen. Bei mindestens 80 % Beobachtungszeit gibt es einen Hinweis oberhalb von drei Starts pro Stunde oder ab 50 % kurzen Läufen bei mindestens vier vollständigen Takten. Der Grenzwert für Starts pro Stunde und die Dauer eines Kurzlaufes sind einstellbar.
 - Die Kosten sind eine Schätzung zum jeweiligen evcc-Netzbezugspreis. Der Stromverbrauch jeder Messminute wird mit dem damals gültigen Preis bewertet. Bei einem Tarifwechsel innerhalb der Minute erfolgt die Aufteilung zeitanteilig. Fehlende Preise werden nur aus den passenden historischen evcc-Zeitfenstern ergänzt. Ansonsten bleibt die Kostensumme offen. Eigenverbrauch und Speicherstrom werden nicht gesondert bewertet.
+
+- Die **Spreizung** der Wärmepumpe ist die Differenz zwischen Vorlauf und Rücklauf. Für das Urteil zählen mindestens 30 Wertepaare nach jeweils fünf Minuten durchgehendem Betrieb. Der Median begrenzt den Einfluss einzelner Ausreißer. Erkannte Warmwasser-, Abtau- und Heizstabphasen entfallen. Fehlen Verdichter-, Warmwasser- oder Abtausignal, markiert die App die Einordnung als Schätzung. 3 bis 7 K sind ein einstellbarer Beispielbereich für den Heizbetrieb. Die Auslegung deiner Anlage und die Vorgaben des Herstellers haben Vorrang.
+
+## Messarchiv und USB-Stick
+
+Unter **Archiv · 1 Jahr** öffnest du die Minutenwerte eines Tages. Über das Datum oder die Pfeile erreichst du frühere Messtage. Über **CSV** kannst du den ausgewählten Tag exportieren. Nach einem Zählerwechsel zeigt **Auch frühere Messreihen anzeigen** die alten Zuordnungen mit eigener Reihennummer an. Für die laufende Bewertung werden die Reihen getrennt gehalten.
+
+- **USB-Archiv aktiv** bedeutet, dass WärmeRadar den von SmartHub eingebundenen Stick verwendet. Die Daten liegen im Ordner `waermeradar`. Die App bewahrt bis zu 400 Tage auf und zeigt die letzten 365 Tage im Archiv. Nutze zum Auswerfen die Funktion von SmartHub.
+- **Kein USB-Archiv** bedeutet, dass die App vorübergehend bis zu 4.320 Messpunkte im Arbeitsspeicher behält. Bei einer Messung pro Minute entspricht das etwa drei Tagen. Danach werden die ältesten Werte überschrieben. Ungesicherte Werte gehen beim Neustart des eHive verloren. Wird der Stick rechtzeitig wieder verbunden, übernimmt die App die gepufferten Messungen.
+- Bei einer Aktualisierung ab RC5 werden die vorhandenen Messungen aus dem bisherigen lokalen Speicher übernommen. Die alte Datenbank bleibt erhalten. Einstellungen und die Zuordnung zum Archiv liegen auf dem eHive. Verwende weiterhin denselben Stick. Der Datenträger wird weder formatiert noch neu partitioniert.
 
 ## Testinstallation
 
@@ -60,11 +74,11 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.5
-bash install.sh --tag v0.1.0-rc.5
+bash install.sh --check --tag v0.1.0-rc.6
+bash install.sh --tag v0.1.0-rc.6
 ```
 
-Die Messwerte bleiben für bis zu 400 Tage lokal unter `/var/lib/waermeradar`. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
+Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
 
 ## Schnittstellen
 

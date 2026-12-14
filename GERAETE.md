@@ -1,6 +1,6 @@
 # Welche Wärmepumpe liefert welche Werte?
 
-Stand 14. Dezember 2026 · WärmeRadar 0.1.0-rc.5
+Stand 14. Dezember 2026 · WärmeRadar 0.1.0-rc.6
 
 Unter **Einstellungen → Wärmepumpe und Regelung** lassen sich sechs Profile oder eine manuelle Einrichtung auswählen. Ein Profil ist eine Vorauswahl für einen bestimmten Regler und eine bestimmte Schnittstelle. Prüfe während der Inbetriebnahme mit **Werte prüfen**, ob die Werte zum Display passen. Ein in evcc unterstütztes Heizgerät kann steuerbar sein, obwohl es keinen einzigen der benötigten Wärmezählerstände bereitstellt.
 
@@ -14,7 +14,7 @@ Unter **Einstellungen → Wärmepumpe und Regelung** lassen sich sechs Profile o
 
 | Regelung | 1 · Strom vom Gerät | 2 · Wärme vom Gerät | 3 · Temperatur und Status |
 |---|---|---|---|
-| CTC EcoLogic M/L, WP 1 | Externer Zähler | Externer Wärmemengenzähler | WP-Vorlauf und Rücklauf, außen, Raum 1, bis zu vier Heizkreisvorläufe, B7, Verdichter, Abtauen, Warmwasser, Heizstab |
+| CTC EcoLogic M/L | Externer Zähler | Externer Wärmemengenzähler | WP-Vorlauf und Rücklauf, außen, Raum 1, bis zu vier Heizkreisvorläufe, B7, Verdichter, Abtauen, Warmwasser, Heizstab |
 | Panasonic Aquarea über HeishaMon | Aus Leistung geschätzt | Aus Leistung geschätzt | WP-Vorlauf und Rücklauf, außen, Bedienteil, zwei Zonenvorläufe, Durchfluss, Verdichter, Abtauen, Warmwasser, interner Heizstab |
 | Lambda oder Zewotherm EU-L ab 1.1.3 | Umrichterleistung und Energiezähler | Wärmeleistung und Wärmemenge | WP-Vorlauf und Rücklauf, außen, Raum, bis zu acht Heizkreispaare, Durchfluss, Verdichter, Abtauen, Warmwasser, Heizstab |
 | NIBE SMO S40 mit S2125 oder F2120, erste Außeneinheit | Bedingt, Register 2305 und 3823 prüfen | Externer Wärmemengenzähler | WP-Vorlauf und Rücklauf, außen, Raum, externer Vorlauf und Rücklauf, Verdichter, aktives oder passives Abtauen, Warmwasser |
