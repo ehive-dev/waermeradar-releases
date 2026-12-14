@@ -1,11 +1,11 @@
 {
   "id": "waermeradar",
   "name": "WärmeRadar",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0-rc.3",
   "aliases": ["Wärmepumpe", "Wärmeleser", "Wärmemengenzähler", "COP", "JAZ", "Taktung"],
   "summary": "Wie effizient arbeitet deine Wärmepumpe?",
   "description": "Vergleiche Stromverbrauch und gelieferte Wärme. WärmeRadar zeigt Arbeitszahl, COP, Verdichterstarts und kurze Laufzeiten. Mit evcc und Wärmeleser, optional mit Modbus oder Shelly The Pill. Vorabversion für Testgeräte.",
-  "download": {"label":"Vorabversion", "url":"https://github.com/ehive-dev/waermeradar-releases/releases/tag/v0.1.0-rc.2"},
+  "download": {"label":"Vorabversion", "url":"https://github.com/ehive-dev/waermeradar-releases/releases/tag/v0.1.0-rc.3"},
   "links": [{"label":"Einrichtung", "url":"https://github.com/ehive-dev/waermeradar-releases#einrichtung"}],
   "uninstall": {"kind":"apt", "pkg":"waermeradar", "label":"Deinstallieren"}
 }
