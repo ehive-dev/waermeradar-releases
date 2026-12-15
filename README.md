@@ -1,8 +1,8 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.11 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.12 · Vorabversion für ARM64-Testgeräte**
 
-WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
+WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Die App liest die Wärmepumpe lokal aus. Nur während einer ausdrücklich gestarteten Kalibrierung stellt sie das Ableseintervall des Wärmelesers vorübergehend um.
 
 Der zentrale Skin von SmartHub gilt auch für WärmeRadar. Über den Hell-/Dunkel-Schalter in SmartHub wechseln Dashboard, Diagramm und Einstellungen gemeinsam.
 
@@ -44,6 +44,16 @@ Klicke einen unterstrichenen Messwert an oder öffne **Trend → Messwerte**. Ei
 - Verdichter, Abtauung, Warmwasser und Heizstab erscheinen als Zeitbalken. Farbe steht für Aktivität, Grau für einen ausgeschalteten Zustand. Lücken bedeuten, dass ein Signal fehlt. Ohne direkte Verdichtermessung ist der Verlauf als Schätzung markiert.
 - Die 24-Stunden-Ansicht zeigt Minutenwerte. Für 7 Tage werden Viertelstunden und für 30 Tage Stunden zusammengefasst. Kurven zeigen Mittelwerte. Ein einzelner aktiver Zustand markiert bereits das zugehörige Zeitfenster. Das Archiv enthält die ursprünglichen Messungen.
 - Verfügbar sind Messgrößen mit Daten im gewählten Zeitraum. Die Spreizung setzt Vor- und Rücklauf im selben Messpunkt voraus. Die Anzeige unter dem Trend trennt den letzten Wärmezählerstand von der Wärme im gewählten Zeitraum.
+
+### Auf dem eHive kalibrieren
+
+Öffne **Durchfluss kalibrieren → 24 Stunden starten**. Dafür müssen ein Wärmeleser One mit Intervallsteuerung im Automatikmodus sowie ein Geräteprofil mit Vorlauf, Rücklauf, Verdichter, Abtauen und Warmwasser eingerichtet sein. Der eHive übernimmt die Messung. Der Browser kann geschlossen werden. Häufigere Ablesungen belasten die Zählerbatterie. Starte die Kalibrierung gezielt und lass den eHive eingeschaltet.
+
+- Der eHive prüft den Betriebszustand etwa alle fünf Sekunden. Der Wärmeleser liest alle fünf Minuten. Bei Abtaubeginn wechselt er auf eine Minute. Nach der ersten frischen Ablesung nach dem Ende oder spätestens 90 Sekunden danach kehrt er zum Fünf-Minuten-Intervall zurück. Die Kurzabfrage ist je Vorgang auf 15 Minuten und insgesamt auf 20 Vorgänge begrenzt. Die tatsächliche Häufigkeit hängt vom Zähler ab.
+- Die Tabelle zeigt Temperaturen und Spreizung beider Quellen, Zeitversatz und Durchfluss. Bei der CTC ist die Ladepumpenstufe separat sichtbar, sofern das entsprechende Register aktiv ist. Die Vergleichsleistung verwendet die Spreizung der Wärmepumpe und den gemessenen Durchfluss des Zählers. Sie dient ausschließlich dem Vergleich.
+- Werte mit mehr als zehn Sekunden Zeitversatz bleiben ungepaart. Für die Richtwerte zählen stabile Abschnitte ab 90 Sekunden, beim Abtauen ab zehn Sekunden mit negativer WP-Spreizung. Die App gruppiert nach Betriebsart und Pumpenstufe. Mindestens drei Werte aus zwei Phasen und eine Spanne bis 15 % des Medians ergeben einen Richtwert. Prüfe den Vorschlag vor der Übernahme in die Festwerte. Eine variable Pumpenstufe kann unterschiedliche Durchflüsse erfordern.
+- **CSV** exportiert die Messpaare. **Abtauverlauf als CSV** enthält die WP-Werte rund um die Übergänge. Das Messarchiv bleibt getrennt. Die letzte Kalibrierung bleibt auf dem eHive gespeichert, bis du eine neue startest.
+- **Beenden** oder das Zeitlimit lösen die Rückstellung aus. Eine fremde Intervalländerung bleibt erhalten. Bei einem Verbindungsfehler versucht die App die Rückstellung erneut. Prüfe nach einem längeren Ausfall den Automatikmodus am Leser. Vor der Deinstallation zuerst die Messung beenden.
 
 ### Durchfluss je Betriebsart
 
@@ -95,8 +105,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.11
-bash install.sh --tag v0.1.0-rc.11
+bash install.sh --check --tag v0.1.0-rc.12
+bash install.sh --tag v0.1.0-rc.12
 ```
 
 Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
