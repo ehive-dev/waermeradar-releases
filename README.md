@@ -1,6 +1,6 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.9 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.10 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
 
@@ -38,6 +38,8 @@ Unter **Zusätzliche Sensoren → Messwert** wählst du den Messpunkt aus einem 
 
 Klicke einen unterstrichenen Messwert an oder öffne **Trend → Messwerte**. Ein zweiter Klick entfernt die Auswahl. Der Browser merkt sich deine Auswahl auf diesem eHive. Die Aufzeichnung läuft unabhängig davon weiter.
 
+- Orange Punkte markieren die gemessene Wärmeleistung. Die gestrichelte Linie schätzt den Verlauf zwischen zwei Ablesungen des Wärmelesers One. Sie erscheint erst mit der nächsten Ablesung. Beim Antippen siehst du, ob ein Wert gemessen oder geschätzt ist.
+- Die Schätzung verteilt die gemessenen kWh auf die Verdichterlaufzeit. Dazu braucht sie Vorlauf und Rücklauf der Wärmepumpe, Verdichterstatus, Abtaustatus und Durchfluss. Zwischen zwei Durchflusswerten des Wärmelesers nimmt sie einen gleichmäßigen Übergang an. Bei wechselnder Pumpendrehzahl oder unterschiedlichen Messstellen kann die tatsächliche Leistung deutlich abweichen. Beim Abtauen und bei unzureichenden Daten bleiben Lücken. COP, Arbeitszahlen, Kosten und Archiv beruhen weiterhin auf den ursprünglichen Messungen.
 - Vergleiche Temperaturen, Spreizungen, Durchfluss und COP auf derselben Zeitachse wie die Leistung. Die Diagramme verwenden je eine Skala pro Einheit. Beim Bewegen des Zeigers oder Antippen des Diagramms siehst du die Werte zum gewählten Zeitpunkt.
 - Verdichter, Abtauung, Warmwasser und Heizstab erscheinen als Zeitbalken. Farbe steht für Aktivität, Grau für einen ausgeschalteten Zustand. Lücken bedeuten, dass ein Signal fehlt. Ohne direkte Verdichtermessung ist der Verlauf als Schätzung markiert.
 - Die 24-Stunden-Ansicht zeigt Minutenwerte. Für 7 Tage werden Viertelstunden und für 30 Tage Stunden zusammengefasst. Kurven zeigen Mittelwerte. Ein einzelner aktiver Zustand markiert bereits das zugehörige Zeitfenster. Das Archiv enthält die ursprünglichen Messungen.
@@ -85,8 +87,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.9
-bash install.sh --tag v0.1.0-rc.9
+bash install.sh --check --tag v0.1.0-rc.10
+bash install.sh --tag v0.1.0-rc.10
 ```
 
 Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
