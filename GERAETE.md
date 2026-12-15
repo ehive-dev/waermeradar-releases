@@ -1,6 +1,6 @@
 # Welche Wärmepumpe liefert welche Werte?
 
-Stand 15. Dezember 2026 · WärmeRadar 0.1.0-rc.10
+Stand 15. Dezember 2026 · WärmeRadar 0.1.0-rc.11
 
 Unter **Einstellungen → Wärmepumpe und Regelung** lassen sich sechs Profile oder eine manuelle Einrichtung auswählen. Ein Profil ist eine Vorauswahl für einen bestimmten Regler und eine bestimmte Schnittstelle. Prüfe während der Inbetriebnahme mit **Werte prüfen**, ob die Werte zum Display passen. Ein in evcc unterstütztes Heizgerät kann steuerbar sein, obwohl es keinen einzigen der benötigten Wärmezählerstände bereitstellt.
 
@@ -29,11 +29,12 @@ Alle Modbus-Adressen hier sind nullbasierte Protokolladressen. Die App verwendet
 
 ### CTC EcoLogic M/L
 
-Das eHive-Template `ctc-ecologic-pv` ist eine lokale Erweiterung. Die evcc-Temperatur kann etwa die obere Puffertemperatur darstellen. WärmeRadar liest die Messstellen der ersten Wärmepumpe direkt aus dem [CTC-BMS-Verzeichnis CR00711](https://ctc.no/file-download/e15973a925997a1608f4778459738cb3.pdf).
+Das eHive-Template `ctc-ecologic-pv` ist eine lokale Erweiterung. Die evcc-Temperatur kann etwa die obere Puffertemperatur darstellen. WärmeRadar liest die Messstellen der ersten Wärmepumpe direkt aus dem [CTC-BMS-Verzeichnis CR01143](https://ctc.se/file-download/8d8da8b1da79dae7a2f41a08c712f910.pdf).
 
 - FC03, Temperaturen in Zehntelgrad. WP-Ausgang 62037, Eingang 62027, außen 62000, Raum 1 62203, Vorläufe 62011 bis 62014.
 - 62015 ist der gemeinsame Rücklauf B7. Nur bei passender Hydraulik als Rücklauf von Heizkreis 1 aktivieren.
 - 62017 liefert den Betriebszustand. Die Codes 3, 4, 5 und 33 dienen als Verdichterindikator, 4 für Abtauen, 33 für Warmwasser. 62168 liefert den Heizstabindikator.
+- Eine eingetragene Frostschutzstufe aktiviert die Abfrage der Ladepumpe über 62107 (Zehntelprozent), sofern Bit 15 in 62537 gesetzt ist. Nur bei Status 0 oder 1 und passender Stufe vermutet WärmeRadar Frostschutz. Eine externe Frostschutzmeldung hat Vorrang. Status 3 steht für Heizen, 4 für Abtauen und 33 für Warmwasser. Kühlung erhält keinen Heizwert.
 - Für die Wärmemenge ist kein hinreichend geprüfter Gesamtzähler hinterlegt. Bei vorhandener Wärmepumpe mit evcc-Zähler und Wärmeleser diese beiden Quellen beibehalten.
 
 ### Panasonic Aquarea

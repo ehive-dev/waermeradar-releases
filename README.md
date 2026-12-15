@@ -1,6 +1,6 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.10 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.11 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
 
@@ -38,12 +38,20 @@ Unter **Zusätzliche Sensoren → Messwert** wählst du den Messpunkt aus einem 
 
 Klicke einen unterstrichenen Messwert an oder öffne **Trend → Messwerte**. Ein zweiter Klick entfernt die Auswahl. Der Browser merkt sich deine Auswahl auf diesem eHive. Die Aufzeichnung läuft unabhängig davon weiter.
 
-- Orange Punkte markieren die gemessene Wärmeleistung. Die gestrichelte Linie schätzt den Verlauf zwischen zwei Ablesungen des Wärmelesers One. Sie erscheint erst mit der nächsten Ablesung. Beim Antippen siehst du, ob ein Wert gemessen oder geschätzt ist.
-- Die Schätzung verteilt die gemessenen kWh auf die Verdichterlaufzeit. Dazu braucht sie Vorlauf und Rücklauf der Wärmepumpe, Verdichterstatus, Abtaustatus und Durchfluss. Zwischen zwei Durchflusswerten des Wärmelesers nimmt sie einen gleichmäßigen Übergang an. Bei wechselnder Pumpendrehzahl oder unterschiedlichen Messstellen kann die tatsächliche Leistung deutlich abweichen. Beim Abtauen und bei unzureichenden Daten bleiben Lücken. COP, Arbeitszahlen, Kosten und Archiv beruhen weiterhin auf den ursprünglichen Messungen.
+- Orange Punkte markieren die gemessene Wärmeleistung. Die gestrichelte Linie schätzt den Verlauf zwischen zwei Ablesungen des Wärmelesers One. Mit einem passenden Durchfluss-Festwert ist bereits vor der nächsten Ablesung eine vorläufige Schätzung möglich. Beim Antippen siehst du, ob ein Wert gemessen oder geschätzt ist.
+- Die Schätzung verteilt die gemessenen kWh auf die Verdichterlaufzeit. Dazu braucht sie Vorlauf und Rücklauf der Wärmepumpe, Verdichterstatus, Abtaustatus und Durchfluss. Fehlt ein Festwert, kann die App zwischen passenden Durchflusswerten des Wärmelesers einen gleichmäßigen Übergang annehmen. Bei wechselnder Pumpendrehzahl oder unterschiedlichen Messstellen kann die tatsächliche Leistung deutlich abweichen. Beim Abtauen und bei unzureichenden Daten bleiben Lücken. COP, Arbeitszahlen, Kosten und Archiv beruhen weiterhin auf den ursprünglichen Messungen.
 - Vergleiche Temperaturen, Spreizungen, Durchfluss und COP auf derselben Zeitachse wie die Leistung. Die Diagramme verwenden je eine Skala pro Einheit. Beim Bewegen des Zeigers oder Antippen des Diagramms siehst du die Werte zum gewählten Zeitpunkt.
 - Verdichter, Abtauung, Warmwasser und Heizstab erscheinen als Zeitbalken. Farbe steht für Aktivität, Grau für einen ausgeschalteten Zustand. Lücken bedeuten, dass ein Signal fehlt. Ohne direkte Verdichtermessung ist der Verlauf als Schätzung markiert.
 - Die 24-Stunden-Ansicht zeigt Minutenwerte. Für 7 Tage werden Viertelstunden und für 30 Tage Stunden zusammengefasst. Kurven zeigen Mittelwerte. Ein einzelner aktiver Zustand markiert bereits das zugehörige Zeitfenster. Das Archiv enthält die ursprünglichen Messungen.
 - Verfügbar sind Messgrößen mit Daten im gewählten Zeitraum. Die Spreizung setzt Vor- und Rücklauf im selben Messpunkt voraus. Die Anzeige unter dem Trend trennt den letzten Wärmezählerstand von der Wärme im gewählten Zeitraum.
+
+### Durchfluss je Betriebsart
+
+Unter **Einstellungen → Temperatur und Status → Durchfluss je Betriebsart** kannst du für Heizen, Warmwasser, Abtauen und Frostschutz getrennte Werte in l/h eintragen. Lass unbekannte Felder leer. Ein Messwert hat immer Vorrang, auch bei 0 l/h. Prozentwerte der Pumpe ergeben keinen verlässlichen Durchfluss. Bei CTC kannst du die Frostschutzstufe in Prozent zur Erkennung angeben. Bei anderen Anlagen kannst du die Statussignale über Modbus zuordnen.
+
+Die Festwerte gelten ab dem Speichern. Bei Heizen und Warmwasser dienen sie zusammen mit der Spreizung zur Schätzung der Wärmeleistung. Bei Frostschutz und Abtauen wird nur der Durchfluss angezeigt. Die Schätzung ist im Trend gestrichelt und ändert weder Zählerstände noch COP, Arbeitszahlen oder Kosten. Im Archiv steht der verwendete Festwert in einer eigenen Spalte.
+
+Liefert der Wärmeleser einen Volumenzähler, zeigt WärmeRadar nach zwei unterschiedlichen Ablesungen den mittleren Durchfluss im letzten vollständigen Intervall. Er umfasst auch Stillstand und andere Betriebsarten. Für den Heizbetrieb eignet sich ein separat abgelesener Wert während einer stabilen Heizphase.
 
 **Durchfluss Wärmepumpe** zeigt die Wassermenge in l/min und l/h. Prüfe, ob der Wärmemengenzähler im Wärmepumpenkreis sitzt. Ein Zähler hinter einem Pufferspeicher kann einen anderen Durchfluss messen. WärmeRadar liest den Wert automatisch aus dem Wärmeleser One, sofern er verfügbar ist. Ein aktivierter Durchfluss aus dem Geräteprofil oder einem eigenen Modbus-Sensor ersetzt ihn. Bei älteren Ablesungen stehen der Zeitpunkt und „zuletzt“ am Wert. Ein fehlender Messwert bleibt offen.
 
@@ -87,8 +95,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.10
-bash install.sh --tag v0.1.0-rc.10
+bash install.sh --check --tag v0.1.0-rc.11
+bash install.sh --tag v0.1.0-rc.11
 ```
 
 Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
