@@ -1,6 +1,6 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.8 · Vorabversion für ARM64-Testgeräte**
+**0.1.0-rc.9 · Vorabversion für ARM64-Testgeräte**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Sie liest lokal und sendet keine Stellbefehle.
 
@@ -32,7 +32,16 @@ Ein Wechsel der Stromzähler oder ihrer Zuordnung beginnt eine eigene Messreihe.
 
 ## Messwerte zur Optimierung
 
-Unter **Zusätzliche Sensoren → Messwert** erklärt die App jeden Eintrag, sobald du die Maus darüber bewegst oder mit den Pfeiltasten durch die Auswahl gehst. Erst ein Klick oder die Eingabetaste übernimmt die Auswahl. Mit Escape schließt du die Liste. Auf dem Handy steht die Erklärung direkt unter dem Eintrag. Bei Geräteprofilen findest du dieselbe Hilfe über das kleine **i**.
+Unter **Zusätzliche Sensoren → Messwert** wählst du den Messpunkt aus einem kompakten Dropdown. Halte den Mauszeiger kurz auf einem Eintrag, um die Erklärung zu lesen. Wo der Browser die Auswahlliste selbst steuert, stehen Hinweise zu einzelnen Optionen je nach System nur eingeschränkt zur Verfügung. Tippe auf das kleine **i** für die Erklärung des ausgewählten Werts. Auch bei Kennzahlen, Geräteprofilen und Einstellungen findest du solche Hinweise.
+
+### Werte im Trend vergleichen
+
+Klicke einen unterstrichenen Messwert an oder öffne **Trend → Messwerte**. Ein zweiter Klick entfernt die Auswahl. Der Browser merkt sich deine Auswahl auf diesem eHive. Die Aufzeichnung läuft unabhängig davon weiter.
+
+- Vergleiche Temperaturen, Spreizungen, Durchfluss und COP auf derselben Zeitachse wie die Leistung. Die Diagramme verwenden je eine Skala pro Einheit. Beim Bewegen des Zeigers oder Antippen des Diagramms siehst du die Werte zum gewählten Zeitpunkt.
+- Verdichter, Abtauung, Warmwasser und Heizstab erscheinen als Zeitbalken. Farbe steht für Aktivität, Grau für einen ausgeschalteten Zustand. Lücken bedeuten, dass ein Signal fehlt. Ohne direkte Verdichtermessung ist der Verlauf als Schätzung markiert.
+- Die 24-Stunden-Ansicht zeigt Minutenwerte. Für 7 Tage werden Viertelstunden und für 30 Tage Stunden zusammengefasst. Kurven zeigen Mittelwerte. Ein einzelner aktiver Zustand markiert bereits das zugehörige Zeitfenster. Das Archiv enthält die ursprünglichen Messungen.
+- Verfügbar sind Messgrößen mit Daten im gewählten Zeitraum. Die Spreizung setzt Vor- und Rücklauf im selben Messpunkt voraus. Die Anzeige unter dem Trend trennt den letzten Wärmezählerstand von der Wärme im gewählten Zeitraum.
 
 **Durchfluss Wärmepumpe** zeigt die Wassermenge in l/min und l/h. Prüfe, ob der Wärmemengenzähler im Wärmepumpenkreis sitzt. Ein Zähler hinter einem Pufferspeicher kann einen anderen Durchfluss messen. WärmeRadar liest den Wert automatisch aus dem Wärmeleser One, sofern er verfügbar ist. Ein aktivierter Durchfluss aus dem Geräteprofil oder einem eigenen Modbus-Sensor ersetzt ihn. Bei älteren Ablesungen stehen der Zeitpunkt und „zuletzt“ am Wert. Ein fehlender Messwert bleibt offen.
 
@@ -76,8 +85,8 @@ Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion
 Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.8
-bash install.sh --tag v0.1.0-rc.8
+bash install.sh --check --tag v0.1.0-rc.9
+bash install.sh --tag v0.1.0-rc.9
 ```
 
 Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
