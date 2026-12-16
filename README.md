@@ -1,8 +1,10 @@
 # WärmeRadar für eHive
 
-**0.1.0-rc.12 · Vorabversion für ARM64-Testgeräte**
+**0.1.0 · Stabile Version für eHive One**
 
 WärmeRadar vergleicht den Stromverbrauch deiner Wärmepumpe mit der abgegebenen Wärme. Die App zeigt, wie viel Wärme du aus einer Kilowattstunde Strom erhältst, wie oft der Verdichter startet und wie lange er läuft. Die App liest die Wärmepumpe lokal aus. Nur während einer ausdrücklich gestarteten Kalibrierung stellt sie das Ableseintervall des Wärmelesers vorübergehend um.
+
+Unter **Trends** wählst du den Zeitraum direkt am Diagramm. **Anlage** zeigt die Kennzahlen und die Kalibrierung. Im **Archiv** kannst du einzelne Ablesungen aufklappen. Über **Messquellen** erreichst du die Einstellungen.
 
 Der zentrale Skin von SmartHub gilt auch für WärmeRadar. Über den Hell-/Dunkel-Schalter in SmartHub wechseln Dashboard, Diagramm und Einstellungen gemeinsam.
 
@@ -36,7 +38,7 @@ Unter **Zusätzliche Sensoren → Messwert** wählst du den Messpunkt aus einem 
 
 ### Werte im Trend vergleichen
 
-Klicke einen unterstrichenen Messwert an oder öffne **Trend → Messwerte**. Ein zweiter Klick entfernt die Auswahl. Der Browser merkt sich deine Auswahl auf diesem eHive. Die Aufzeichnung läuft unabhängig davon weiter.
+Klicke einen unterstrichenen Messwert an oder öffne **Trends → Messwerte**. Ein zweiter Klick entfernt die Auswahl. Der Browser merkt sich deine Auswahl auf diesem eHive. Die Aufzeichnung läuft unabhängig davon weiter.
 
 - Orange Punkte markieren die gemessene Wärmeleistung. Die gestrichelte Linie schätzt den Verlauf zwischen zwei Ablesungen des Wärmelesers One. Mit einem passenden Durchfluss-Festwert ist bereits vor der nächsten Ablesung eine vorläufige Schätzung möglich. Beim Antippen siehst du, ob ein Wert gemessen oder geschätzt ist.
 - Die Schätzung verteilt die gemessenen kWh auf die Verdichterlaufzeit. Dazu braucht sie Vorlauf und Rücklauf der Wärmepumpe, Verdichterstatus, Abtaustatus und Durchfluss. Fehlt ein Festwert, kann die App zwischen passenden Durchflusswerten des Wärmelesers einen gleichmäßigen Übergang annehmen. Bei wechselnder Pumpendrehzahl oder unterschiedlichen Messstellen kann die tatsächliche Leistung deutlich abweichen. Beim Abtauen und bei unzureichenden Daten bleiben Lücken. COP, Arbeitszahlen, Kosten und Archiv beruhen weiterhin auf den ursprünglichen Messungen.
@@ -98,15 +100,15 @@ Unter **Archiv · 1 Jahr** öffnest du die Minutenwerte eines Tages. Über das D
 - **Kein USB-Archiv** bedeutet, dass die App vorübergehend bis zu 4.320 Messpunkte im Arbeitsspeicher behält. Bei einer Messung pro Minute entspricht das etwa drei Tagen. Danach werden die ältesten Werte überschrieben. Ungesicherte Werte gehen beim Neustart des eHive verloren. Wird der Stick rechtzeitig wieder verbunden, übernimmt die App die gepufferten Messungen.
 - Bei einer Aktualisierung ab RC5 werden die vorhandenen Messungen aus dem bisherigen lokalen Speicher übernommen. Die alte Datenbank bleibt erhalten. Einstellungen und die Zuordnung zum Archiv liegen auf dem eHive. Verwende weiterhin denselben Stick. Der Datenträger wird weder formatiert noch neu partitioniert.
 
-## Testinstallation
+## Installation
 
-Im SmartHub-Appstore mit dem Eintrag aus [apps.yaml](apps.yaml) die Vorabversion auswählen. Auf älteren Testständen muss der Katalogeintrag separat bereitgestellt werden. Das Debian-Paket selbst ändert keine SmartHub-Dateien. Der Dienst lauscht lokal auf Port 3037. Die Oberfläche ist über `/apps/waermeradar/` erreichbar.
+Öffne in SmartHub den **App Store**, wähle unter **Monitoring** die App **WärmeRadar** und klicke auf **Installieren**. Wenn der Eintrag fehlt, aktualisiere SmartHub auf Version 1.1.97 oder neuer. Der Dienst lauscht lokal auf Port 3037. Die Oberfläche erreichst du über `/apps/waermeradar/`.
 
-Alternativ als Administrator auf dem Testgerät nach Prüfung des Installers
+Für die manuelle Installation kannst du als Administrator den geprüften [Installer](install.sh) verwenden.
 
 ```sh
-bash install.sh --check --tag v0.1.0-rc.12
-bash install.sh --tag v0.1.0-rc.12
+bash install.sh --check --stable
+bash install.sh --stable
 ```
 
 Das Paket benötigt `bindfs` für das USB-Archiv. Bei der Deinstallation bleiben Daten und Einstellungen erhalten. Der Zugriff auf die App richtet sich nach dem Zugang zu SmartHub. Verwende ein vertrauenswürdiges Netz.
